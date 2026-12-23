@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đóng và chằng buộc 276 kiện ghế gỗ trong container 40' GP</title>
+<meta name="claude:search" content="Mô hình 3D mô phỏng băng tải con lăn telescopic 20 m đưa kiện vào container 40 feet GP, xếp từng lớp, đếm kiểm tra, đặt ván ép cửa, chằng hình nơ và siết dây bằng lực kế.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161b21;--panel:#1e252d;--ink:#e9e5dc;--muted:#9aa4af;--line:#2e3842;--steel:#7fa7b8;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f4f1ea;--panel:#fff;--ink:#1d232a;--muted:#5d6670;--line:#d9d4c8;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+header{padding:28px 24px 8px;max-width:1200px;margin:0 auto}
+h1{font-size:clamp(22px,3vw,30px);font-weight:700;margin:0 0 6px}
+header p{margin:0;color:var(--muted);max-width:74ch}
+main{max-width:1200px;margin:0 auto;padding:16px 24px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.stage{position:relative;min-height:560px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#1b2230}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.lane{display:none;position:absolute;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(22,27,33,.88);color:#e9e5dc;white-space:nowrap;pointer-events:none;border:1px solid #2e3842}
+.lane.b{background:rgba(127,167,184,.95);color:#0f1419;border-color:#7fa7b8}
+.legend{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;background:rgba(22,27,33,.8);padding:6px 10px;border-radius:4px;color:#e9e5dc}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}
+.lane{display:none;position:absolute;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#f3e6cf;text-shadow:0 0 4px #161b21,0 0 2px #161b21;white-space:nowrap;pointer-events:none}
+.lane::before{content:"";position:absolute;left:-11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#f3e6cf}
+.lane.b{color:#9fc4d4}
+.lane.b::before{background:#9fc4d4}
+#hud{position:absolute;left:12px;top:12px;background:rgba(22,27,33,.85);color:#e9e5dc;padding:6px 10px;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums;display:none}
+.gauge{position:absolute;right:12px;top:12px;font-size:14px;background:rgba(22,27,33,.85);color:#e9e5dc;padding:8px 12px;border-radius:4px;font-variant-numeric:tabular-nums;display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.step-no{color:var(--muted);font-size:14px;margin:0;font-variant-numeric:tabular-nums}
+.panel h2{font-size:21px;margin:0;font-weight:600}
+dt{font-weight:600;font-size:14px;color:var(--muted);margin-top:8px}
+dd{margin:2px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav{margin-top:auto;padding-top:8px}
+.speed{font-size:13px;color:var(--muted);margin-left:auto}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+button[aria-current="step"],button[aria-pressed="true"]{background:var(--steel);color:#0f1419;border-color:var(--steel)}
+button:disabled{opacity:.4;cursor:default}
+.steps{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:6px}
+.steps button{min-width:52px;padding:6px 8px;font-variant-numeric:tabular-nums}
+section.info{max-width:1200px;margin:0 auto;padding:20px 24px 4px}
+section.info h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+ul{margin:0;padding-left:18px}
+.note{color:var(--muted);font-size:13px}
+@media (max-width:860px){main,.grid2{grid-template-columns:1fr}.stage{min-height:420px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Đóng và chằng buộc 276 kiện ghế gỗ trong container 40' GP</h1>
+<p>Băng tải con lăn telescopic dài 20 m: đầu ngoài cố định ở cửa kho, đầu trong kéo dần về phía cửa khi xếp. Kiện chạy trên mặt băng tải đến vị trí, rồi được đẩy xuống. Lớp 2 và 3 được nâng lên và đưa vào trong. Kéo để xoay, cuộn để phóng to.</p>
+</header>
+<main>
+<div class="stage">
+<canvas id="c" aria-label="Mô phỏng băng tải và container"></canvas>
+<div id="labels" style="position:absolute;inset:0;pointer-events:none"></div>
+<div id="hud"></div>
+<div class="gauge" id="gauge"></div>
+<div class="legend">
+<span><i style="background:#c29a5b"></i>Kiện carton</span>
+<span><i style="background:#c29a5b"></i>A1–A3: dãy A</span>
+<span><i style="background:#d9b98a"></i>B: dãy B</span>
+<span><i style="background:#e6d5b0"></i>Ván ép</span>
+<span><i style="background:#e4572e"></i>Dây chằng</span>
+<span><i style="background:#5a6470"></i>Băng tải</span>
+</div>
+</div>
+<aside class="panel" aria-live="polite">
+<p class="step-no" id="no"></p>
+<h2 id="t"></h2>
+<dl>
+<dt>Thao tác</dt><dd id="d"></dd>
+<dt>Vì sao</dt><dd id="w"></dd>
+<dt>Kiểm tra</dt><dd id="c2"></dd>
+</dl>
+<div class="nav row">
+<button class="vw" data-v="3d" aria-pressed="true">Xoay 3D</button>
+<button class="vw" data-v="front" aria-pressed="false">Mặt đứng từ cửa</button>
+<button class="vw" data-v="section" aria-pressed="false">Mặt cắt qua dãy A2</button>
+<button id="prev">Bước trước</button>
+<button id="replay">Chạy lại bước</button>
+<button id="next">Bước sau</button>
+<span class="speed" id="speedBox">
+<button data-s="1" class="sp">1×</button>
+<button data-s="3" class="sp" aria-pressed="true">3×</button>
+<button data-s="6" class="sp">6×</button>
+</span>
+</div>
+</aside>
+</main>
+<nav class="steps" id="steps" aria-label="Chọn bước"></nav>
+
+<section class="info">
+<h2>Biện luận và số liệu</h2>
+<div class="grid2">
+<table>
+<tr><th></th><th>20' GP</th><th>40' GP</th></tr>
+<tr><td>Thể tích trong</td><td>33,2 m³</td><td>67,7 m³</td></tr>
+<tr><td>Hệ số giới hạn (m³/tấn)</td><td>1,17</td><td>2,53</td></tr>
+<tr><td>Số kiện xếp được</td><td>126</td><td>276</td></tr>
+<tr><td>Ktv (thể tích hàng ÷ thể tích container)</td><td>85,4% (lô 126)</td><td>91,7% (lô 276)</td></tr>
+</table>
+<ul>
+<li>Hệ số xếp của kiện: 0,225 ÷ 0,018 = 12,5 m³/tấn, lớn hơn cả hai hệ số giới hạn. Thể tích giới hạn, không phải tải trọng.</li>
+<li>Lô 276 kiện chọn 40' GP. Ba 20' GP (99,6 m³) cho Ktv chung 62,3% và phải đóng ba lần.</li>
+</ul>
+</div>
+</section>
+
+<section class="info">
+<h2>Lực chằng và lực căng dây</h2>
+<div class="grid2">
+<table>
+<tr><th>Đại lượng</th><th>Kết quả</th></tr>
+<tr><td>Trọng lượng khối</td><td>4.968 kg, tương đương 4.874 daN</td></tr>
+<tr><td>Dọc: cx = 0,4; μd·cz = 0,225 × 0,2 (CTU vùng biển C)</td><td>1.950 − 219 = <strong>1.731 daN</strong></td></tr>
+<tr><td>Ngang: cy = 0,8; μd·cz = 0,225 × 1,0</td><td>3.899 − 1.097 = <strong>2.802 daN</strong> (vách 0,6P + ma sát = 17.137 daN)</td></tr>
+<tr><td>Khả năng chằng dọc</td><td>2 nhánh chéo × 1.074 = 2.148 daN (lưới 1.000 không tính)</td></tr>
+<tr><td>Dự phòng</td><td>Dọc 2.148 ÷ 1.731 = 1,24; ngang 4,4 nhờ khối chèn cứng tựa hai vách</td></tr>
+<tr><td>Lực căng sơ bộ mỗi dây</td><td>500 daN ±10% (≈ 1/3 WLL 1.500 daN)</td></tr>
+</table>
+<div>
+<p style="margin:0 0 8px">Siết bằng tăng đơ bánh cóc có lực kế (thang đo 0–1.000 daN, hiệu chuẩn theo ISO 376). Siết đến chỉ thị 450–550 daN, kiểm từng dây, ghi biên bản.</p>
+<p class="note" style="margin:0">Sau khoảng 30 phút, kiểm lại lực căng vì dây polyester và carton có thể lún. Lưới cửa 1.000 daN là giả định cần kiểm chứng thực tế.</p>
+</div>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const L = 12.032, H = 2.393, W = 2.352, Z0 = (W - 2.30) / 2;
+const X_OUT = 20.1, SILL = L + 0.3, BELT_Y = 0.825, GLIDE_Y = 2.018, V = 4.0, G = 0.55;
+const LANE_Z = [Z0 + 0.30, Z0 + 0.90, Z0 + 1.50, Z0 + 2.05];
+
+const STEPS = [
+{n:10,t:"Chuẩn bị hiện trường",d:"Đặt container ở khu có mái che, sàn khô. Đầu ngoài băng tải 20 m đặt cố định ở cửa kho; đầu trong kéo sát vách trước của container.",w:"Mưa hoặc ẩm làm carton, ván ép và sàn hỏng. Băng tải thay xe nâng, vì container không cho xe nâng vào.",c:"Sàn khô, không mùi, D-ring đã kiểm tra, băng tải chạy thử không tải.",s:{conv:1}},
+{n:11,t:"Nhận và kiểm kiện",d:"Kiện từ kho được kiểm bao bì, nhãn, số kiện. Kiện lỗi để riêng và lập biên bản. Gói PE theo cụm 2 kiện cho lớp 3.",w:"Kiện lỗi lọt vào khối làm sai số lượng và mất ổn định.",c:"Số kiện thực nhận khớp packing list.",s:{conv:1,stage:1}},
+{n:12,t:"Xếp lớp 1",d:"Kiện chạy trên mặt băng tải đến vị trí xếp rồi được đẩy xuống sàn. Xếp từ vách trước về cửa: dãy A giữa trước, rồi các dãy còn lại, tổng 92 kiện.",w:"Bề rộng 3 × 0,60 + 0,50 = 2,30 m ≤ 2,352 m. Chiều dài 24 × 0,50 = 12,00 m ≤ 12,032 m. Xếp từ vách trước để đầu băng tải lùi dần về cửa.",c:"Đếm đủ 24 kiện mỗi dãy A và 20 kiện dãy B.",s:{conv:1,layers:1}},
+{n:13,t:"Xếp lớp 2",d:"Băng tải được nâng ngang lớp 2. Kiện từ đầu băng tải được công nhân nâng lên và đưa vào, đặt thẳng hàng trên lớp 1, đủ 184 kiện.",w:"Chồng thẳng hàng để tải trọng truyền xuống đều. Công nhân đứng trên bục 0,75 m, không trèo lên kiện.",c:"Không kiện nào lệch so với lớp dưới.",s:{conv:1,layers:2}},
+{n:14,t:"Xếp lớp 3",d:"Tương tự lớp 2, công nhân đứng trên bục 1,50 m. Xếp đủ 276 kiện.",w:"Chiều cao 3 × 0,75 = 2,25 m ≤ 2,393 m. Lớp 4 cao 3,00 m, vượt chiều cao trong container.",c:"Khoảng trống đỉnh còn 0,143 m.",s:{conv:1,layers:3}},
+{n:15,t:"Đếm kiểm tra số kiện",d:"Rút băng tải ra khỏi container. Đếm từng dãy, từng lớp khi đỉnh còn trống: mỗi lớp 92 kiện, tổng 276.",w:"Đếm trước khi đặt ván ép cửa để không bị che khuất.",c:"Đủ 92 kiện mỗi lớp, tổng 276 kiện, khớp packing list.",s:{layers:3,count:1}},
+{n:16,t:"Đẩy khối sát vách",d:"Đẩy khối sát một vách bên; lấp khe ngang 52 mm bằng khối chèn cứng ván ép (18 + 18 + 16 mm), đóng chặt. Không dùng xốp.",w:"Khối tiếp xúc hai vách bên: vách chịu 0,6P (CTU ch.6 §6.2.4), đủ cho lực ngang cần 3.899 daN (cân bằng CTU Annex 7 §4.2.3). Khe 52 mm được lấp bằng khối chèn cứng.",c:"Khối không xê dịch khi đẩy nhẹ.",s:{layers:3,shift:1}},
+{n:17,t:"Ghép ván ép cửa",d:"Đưa một tấm ván ép 18 mm (2,32 × 2,26 m) vào khe dọc 32 mm giữa khối và cửa, phủ gần kín vách cửa.",w:"Một tấm ván ép 18 mm (2,32 × 2,26 m) chịu lực dọc cần 1.731 daN, áp lực trung bình khoảng 3,3 kPa.",c:"Tấm phẳng, sát khung cửa, đã xử lý gia nhiệt.",s:{layers:3,shift:1,door:1}},
+{n:18,t:"Chằng hình nơ",d:"Vòng một cuộn dây liên tục qua 4 móc neo ở bốn góc khung cửa, thắt hình nơ trên tấm ván ép; tăng đơ ở một đầu. Không ép đỉnh dọc; vách trong cùng không chằng.",w:"Hai nhánh chéo của cuộn dây cho 2 × 1.500 × 0,716 = 2.148 daN. Không dùng dây đứng riêng; cuộn dây giữ tấm ván ép qua các móc neo khi siết. Có điều kiện: nếu ma sát tại điểm đổi hướng làm giảm tải nhánh thứ hai (μ = 0,3, góc 90°), dự phòng dọc còn ≈ 1,01.",c:"Dây không gắn vào vách container; điểm neo đã kiểm tra.",s:{layers:3,shift:1,door:1,straps:1}},
+{n:19,t:"Lưới chằng cửa",d:"Giăng lưới WLL 1.000 daN (giả định) vào đà dọc sát cửa và D-ring sàn, căng ngoài lớp dây.",w:"Lưới là dự phòng, không tính khi chưa có chứng nhận. Dọc: khả năng 2.148 daN so với 1.731 daN cần (dự phòng 1,24). Ngang: nhờ khối chèn cứng (dự phòng 4,4).",c:"Điểm neo đà dọc và D-ring đã kiểm tra trước.",s:{layers:3,shift:1,door:1,straps:1,net:1}},
+{n:20,t:"Siết dây",d:"Siết từng dây bằng tăng đơ bánh cóc đến chỉ thị lực 450–550 daN. Dùng lực kế đo lại từng dây.",w:"Siết đều để các dây cùng chịu lực. Lực căng sơ bộ 500 daN ≈ 1/3 WLL, dư để bù chùng khi khối lún.",c:"Mọi dây cùng chỉ thị trong khoảng 450–550 daN; ghi biên bản.",s:{layers:3,shift:1,door:1,straps:1,net:1,tense:1}},
+{n:21,t:"Kiểm tra lần cuối",d:"Đo lại lực căng, kiểm khe hở dọc và việc hàng không chạm cửa. Kiểm lại lực căng sau khoảng 30 phút.",w:"Dây polyester và carton có thể lún, làm dây chùng. Kiểm tra lần cuối trước khi đóng cửa là lúc còn có thể sửa.",c:"Mọi dây vẫn trong khoảng 450–550 daN; hàng không chạm cửa.",s:{layers:3,shift:1,door:1,straps:1,net:1,tense:1}}
+];
+
+// ---------- Scene ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b2230);
+scene.fog = new THREE.Fog(0x1b2230, 45, 90);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+const target = new THREE.Vector3(L/2 + 3.5, 0.9, W/2);
+let theta = 0.3, phi = 1.0, dist = 36;
+let view = '3d';
+function placeCam(){
+  if (view === 'front'){ camera.position.set(L + 9, 1.25, W/2); camera.lookAt(L/2, 1.0, W/2); return; }
+  if (view === 'section'){ camera.position.set(L/2 + 1.5, 1.25, LANE_Z[1] + 9); camera.lookAt(L/2, 1.0, LANE_Z[1]); return; }
+  camera.position.set(target.x + dist*Math.sin(phi)*Math.cos(theta), target.y + dist*Math.cos(phi), target.z + dist*Math.sin(phi)*Math.sin(theta));
+  camera.lookAt(target);
+}
+scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x2a2f36, 0.7));
+const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+sun.position.set(12, 22, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-25, right:25, top:15, bottom:-15, near:1, far:90});
+sun.shadow.bias = -0.0008;
+scene.add(sun);
+
+// Ground (warehouse apron) and container floor
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), new THREE.MeshStandardMaterial({color:0x2c333c, roughness:1}));
+ground.rotation.x = -Math.PI/2; ground.position.set(20, -0.005, W/2); ground.receiveShadow = true; scene.add(ground);
+const floor = new THREE.Mesh(new THREE.BoxGeometry(L, 0.02, W), new THREE.MeshStandardMaterial({color:0x4a4037, roughness:0.9}));
+floor.position.set(L/2, 0.0, W/2); floor.receiveShadow = true; scene.add(floor);
+
+// Container shell: translucent walls and steel edges
+const shell = new THREE.Mesh(new THREE.BoxGeometry(L, H, W),
+  new THREE.MeshStandardMaterial({color:0x8a96a2, transparent:true, opacity:0.10, side:THREE.DoubleSide, depthWrite:false}));
+shell.position.set(L/2, H/2, W/2); scene.add(shell);
+const cWire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(L, H, W)), new THREE.LineBasicMaterial({color:0x7fa7b8}));
+cWire.position.set(L/2, H/2, W/2); scene.add(cWire);
+
+// Cartons: kraft with slight tone variation, white label strip on top
+const kraftMats = [0xc29a5b, 0xb8894f, 0xcda569].map(c => new THREE.MeshStandardMaterial({color:c, roughness:0.92, side:THREE.DoubleSide}));
+const labelMat = new THREE.MeshStandardMaterial({color:0xf3f0e8, roughness:0.8});
+const edgeMat = new THREE.LineBasicMaterial({color:0x5c4226});
+const gA = new THREE.BoxGeometry(0.5, 0.75, 0.6), gB = new THREE.BoxGeometry(0.6, 0.75, 0.5);
+const eA = new THREE.EdgesGeometry(gA), eB = new THREE.EdgesGeometry(gB);
+const labA = new THREE.BoxGeometry(0.22, 0.004, 0.14), labB = new THREE.BoxGeometry(0.14, 0.004, 0.22);
+const laneMatB = new THREE.MeshStandardMaterial({color:0xd9b98a, roughness:0.92, side:THREE.DoubleSide});
+
+const cartons = [];
+function makeCarton(layer, x, y, z, kind, k){
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(kind === 'A' ? gA : gB, kind === 'A' ? kraftMats[k % 3] : laneMatB);
+  body.castShadow = true; body.receiveShadow = true;
+  const lab = new THREE.Mesh(kind === 'A' ? labA : labB, labelMat);
+  lab.position.set(0, 0.377, 0);
+  g.add(body, new THREE.LineSegments(kind === 'A' ? eA : eB, edgeMat), lab);
+  g.visible = false; scene.add(g);
+  cartons.push({g, layer, x, y, z, zOff:0, sched:false, t0:0, segs:null, end:0, total:0, k});
+}
+// Lane order per layer: A (3 lanes, front to door), then B. Index k keeps tone variety.
+let kidx = 0;
+for (let l = 0; l < 3; l++){
+  const yc = 0.375 + l*0.75;
+  for (let s = 0; s < 3; s++){
+    for (let i = 0; i < 24; i++) makeCarton(l, 0.25 + i*0.5, yc, LANE_Z[s], 'A', kidx++);
+  }
+  for (let i = 0; i < 20; i++) makeCarton(l, 0.30 + i*0.6, yc, LANE_Z[3], 'B', kidx++);
+}
+
+// Telescopic roller conveyor (20 m): fixed outer end at X_OUT, inner tip moves
+const beltG = new THREE.Group(); scene.add(beltG);
+const beltFrame = new THREE.Mesh(new THREE.BoxGeometry(1, 0.26, 0.72), new THREE.MeshStandardMaterial({color:0x4b5561, metalness:0.4, roughness:0.6}));
+beltFrame.position.y = 0.23; beltFrame.castShadow = true; beltFrame.receiveShadow = true; beltG.add(beltFrame);
+const rollerMat = new THREE.MeshStandardMaterial({color:0xa9b4bf, metalness:0.6, roughness:0.35});
+const rollers = [];
+const rollerGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.72, 10);
+for (let x = 0.2; x <= X_OUT + 0.01; x += 0.25){
+  const r = new THREE.Mesh(rollerGeo, rollerMat);
+  r.rotation.x = Math.PI/2; r.position.set(x, 0.40, 0); r.castShadow = true;
+  beltG.add(r); rollers.push({m:r, x});
+}
+// Legs under the belt (visual)
+const legGeo = new THREE.BoxGeometry(0.06, 0.4, 0.06);
+const legs = [];
+for (let x = 0.5; x <= X_OUT; x += 2.0){ const lg = new THREE.Mesh(legGeo, rollerMat); lg.position.set(x, 0.2, 0); beltG.add(lg); legs.push({m:lg, x}); }
+beltG.visible = false;
+let beltZ = LANE_Z[0], tipCur = 0.25, tipTarget = 0.25;
+
+// Staged cartons outside (kho side)
+const stageG = new THREE.Group(); stageG.visible = false; scene.add(stageG);
+for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++){
+  const m = new THREE.Mesh(gB, kraftMats[c % 3]);
+  m.position.set(X_OUT + 1.2 + r*0.7, 0.375, 1.0 + c*0.55);
+  m.castShadow = true; m.receiveShadow = true; stageG.add(m);
+}
+
+// Door plate (one sheet, 18 mm), straps (bow shape), net
+const ply = new THREE.MeshStandardMaterial({color:0xe6d5b0, roughness:0.85});
+const doorG = new THREE.Group();
+const dp1 = new THREE.Mesh(new THREE.BoxGeometry(0.018, 2.26, 2.32), ply);
+dp1.position.set(12.009, 1.13, W/2); dp1.castShadow = true; dp1.receiveShadow = true;
+doorG.add(dp1); doorG.visible = false; scene.add(doorG);
+const strapMat = new THREE.MeshStandardMaterial({color:0xe4572e, roughness:0.6});
+const strapG = new THREE.Group(); strapG.visible = false; scene.add(strapG);
+const straps = [];
+function strap(p1, p2){
+  const mid = p1.clone().add(p2).multiplyScalar(0.5);
+  const len = p1.distanceTo(p2);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.05, 1), strapMat);
+  m.position.copy(mid); m.lookAt(p2); m.scale.z = 0.001;
+  m.castShadow = true; strapG.add(m); straps.push({m, len});
+}
+strap(new THREE.Vector3(12.024, 0.06, 0.02), new THREE.Vector3(12.024, 2.22, 2.33));
+strap(new THREE.Vector3(12.024, 0.06, 2.33), new THREE.Vector3(12.024, 2.22, 0.02));
+const net = new THREE.Mesh(new THREE.PlaneGeometry(2.34, 2.28, 10, 10),
+  new THREE.MeshBasicMaterial({color:0xe9e5dc, wireframe:true, transparent:true, opacity:0.45}));
+net.rotation.y = Math.PI/2; net.position.set(12.04, 1.14, W/2); net.visible = false; scene.add(net);
+
+// Lane notes on the model: short tags at the cargo door, one per lane, stacked to avoid overlap
+const LANE_TAGS = [
+  {t:'A1', z:LANE_Z[0], cls:''}, {t:'A2', z:LANE_Z[1], cls:''},
+  {t:'A3', z:LANE_Z[2], cls:''}, {t:'B',  z:LANE_Z[3], cls:'b'}
+];
+const laneTagsEl = document.getElementById('labels');
+const laneTagEls = LANE_TAGS.map(o => {
+  const d = document.createElement('div'); d.className = 'lane ' + o.cls; d.textContent = o.t;
+  laneTagsEl.appendChild(d); return d;
+});
+function placeLabels(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const items = [];
+  LANE_TAGS.forEach((o, i) => {
+    const v = new THREE.Vector3(L + 0.25, 1.0, o.z).project(camera);
+    if (v.z < 1) items.push({el:laneTagEls[i], x:(v.x*0.5+0.5)*w, y:(-v.y*0.5+0.5)*h});
+    else laneTagEls[i].style.display = 'none';
+  });
+  const placed = [];
+  items.forEach(it => {
+    const bh = 14;
+    let top = it.y - bh/2;
+    for (let k = 0; k < 8; k++){
+      const clash = placed.find(p => Math.abs(p.y - top) < bh + 2 && Math.abs(p.x - it.x) < 40);
+      if (!clash) break;
+      top = clash.y + bh + 2;
+    }
+    placed.push({x:it.x, y:top});
+    it.el.style.left = (it.x + 12) + 'px';
+    it.el.style.top = top + 'px';
+    it.el.style.display = 'block';
+  });
+}
+
+// ---------- Views ----------
+renderer.localClippingEnabled = true;
+const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), LANE_Z[1]);
+function setClip(on){
+  const planes = on ? [cutPlane] : [];
+  scene.traverse(o => {
+    if (!o.material || o === ground) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.clippingPlanes = planes; m.needsUpdate = true; });
+  });
+}
+function setView(v){
+  view = v;
+  setClip(v === 'section');
+  document.querySelectorAll('.vw').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
+}
+document.querySelectorAll('.vw').forEach(b => b.onclick = () => setView(b.dataset.v));
+
+const sideBlock = new THREE.Mesh(new THREE.BoxGeometry(12.0, 2.25, 0.052), ply);
+sideBlock.position.set(12.0/2, 1.125, W - 0.026); sideBlock.castShadow = true; sideBlock.receiveShadow = true;
+sideBlock.visible = false; scene.add(sideBlock);
+// ---------- Motion ----------
+function buildSegs(c){
+  const {x, y, z} = c;
+  if (c.layer === 0){
+    return [
+      {a:[X_OUT, BELT_Y, z], b:[x, BELT_Y, z], d:(X_OUT - x)/V},
+      {a:[x, BELT_Y, z], b:[x, y, z], d:0.45}
+    ];
+  }
+  return [
+    {a:[X_OUT, BELT_Y, z], b:[SILL, BELT_Y, z], d:(X_OUT - SILL)/V},
+    {a:[SILL, BELT_Y, z], b:[SILL, GLIDE_Y, z], d:0.6},
+    {a:[SILL, GLIDE_Y, z], b:[x, GLIDE_Y, z], d:(SILL - x)/V},
+    {a:[x, GLIDE_Y, z], b:[x, y, z], d:(GLIDE_Y - y)/V * 1.5}
+  ];
+}
+const LANE_NAMES = ['A1', 'A2', 'A3', 'B'];
+const laneOf = c => LANE_Z.findIndex(z => Math.abs(z - c.z) < 0.01);
+function scheduleLayer(l, base){
+  let k = 0;
+  const tot = [0,0,0,0], cnt = [0,0,0,0];
+  cartons.forEach(c => { if (c.layer === l) tot[laneOf(c)]++; });
+  cartons.forEach(c => {
+    if (c.layer !== l) return;
+    const li = laneOf(c);
+    c.lane = LANE_NAMES[li]; c.lanePos = ++cnt[li]; c.laneTot = tot[li]; c.lay = l + 1;
+    c.segs = buildSegs(c);
+    c.total = c.segs.reduce((s, g) => s + g.d, 0);
+    c.t0 = base + k * G;
+    c.end = c.t0 + c.total;
+    c.sched = true; c.zOff = 0;
+    k++;
+  });
+}
+function unscheduleLayer(l){
+  cartons.forEach(c => { if (c.layer === l){ c.sched = false; c.g.visible = false; c.zOff = 0; } });
+}
+function posAt(c, tt){
+  for (const s of c.segs){
+    if (tt <= s.d || s === c.segs[c.segs.length - 1]){
+      const f = Math.min(1, s.d > 0 ? tt / s.d : 1);
+      return [s.a[0] + (s.b[0]-s.a[0])*f, s.a[1] + (s.b[1]-s.a[1])*f, s.a[2] + (s.b[2]-s.a[2])*f];
+    }
+    tt -= s.d;
+  }
+  return c.segs[c.segs.length-1].b;
+}
+
+let idx = 0, T = 0, timeScale = 3, shiftTarget = 0;
+const gauge = document.getElementById('gauge');
+let tensionVal = 0, tensionTarget = 0;
+
+function apply(i){
+  const s = STEPS[i].s;
+  const need = s.layers || 0;
+  for (let l = 0; l < 3; l++){
+    if (l >= need) unscheduleLayer(l);
+    else if (!cartons.some(c => c.layer === l && c.sched)) scheduleLayer(l, T);
+  }
+  beltG.visible = !!s.conv;
+  stageG.visible = !!s.stage;
+  shiftTarget = s.shift ? -0.026 : 0;
+  doorG.visible = !!s.door;
+  sideBlock.visible = !!s.shift;
+  if (s.door && !doorG.userData.in){ doorG.position.x = 2.5; doorG.userData.in = true; }
+  if (!s.door){ doorG.position.x = 0; doorG.userData.in = false; }
+  if (s.straps && !strapG.visible) straps.forEach(st => st.m.scale.z = 0.001);
+  if (!s.straps) straps.forEach(st => st.m.scale.z = 0.001);
+  strapG.visible = !!s.straps;
+  net.visible = !!s.net;
+  strapMat.emissive.setHex(s.tense ? 0x5a1a08 : 0x000000);
+  tensionTarget = s.tense ? 500 : 0;
+  gauge.style.display = s.tense ? 'block' : 'none';
+  if (!s.tense) tensionVal = 0;
+}
+function replay(){
+  const need = STEPS[idx].s.layers || 0;
+  if (need > 0){ unscheduleLayer(need - 1); scheduleLayer(need - 1, T); }
+}
+
+function tick(now){
+  const dt = Math.min(0.05, (now - (tick.prev || now)) / 1000);
+  tick.prev = now;
+  T += dt * timeScale;
+
+  // Active carton drives the belt tip and lane
+  let active = null;
+  for (const c of cartons){ if (c.sched && T >= c.t0) active = c; }
+  if (active){
+    beltZ = active.z;
+    tipTarget = active.layer === 0 ? active.x : SILL;
+  }
+  beltG.position.z += (beltZ - beltG.position.z) * 0.12;
+  tipCur += (tipTarget - tipCur) * 0.12;
+  beltFrame.scale.x = X_OUT - tipCur;
+  beltFrame.position.x = (X_OUT + tipCur) / 2;
+  rollers.forEach(r => { r.m.visible = r.x >= tipCur - 0.05 && r.x <= X_OUT + 0.01; });
+  legs.forEach(l => { l.m.visible = l.x >= tipCur && l.x <= X_OUT; });
+
+  // Cartons
+  for (const c of cartons){
+    if (!c.sched || T < c.t0){ c.g.visible = false; continue; }
+    c.g.visible = true;
+    const tt = T - c.t0;
+    if (tt >= c.total){
+      const e = c.segs[c.segs.length-1].b;
+      c.zOff += (shiftTarget - c.zOff) * 0.08;
+      c.g.position.set(e[0], e[1], e[2] + c.zOff);
+    } else {
+      const p = posAt(c, tt);
+      c.g.position.set(p[0], p[1], p[2]);
+    }
+  }
+
+  const hud = document.getElementById('hud');
+  if (active && T < active.end + 1){
+    const nm = active.lane === 'B' ? 'Dãy B' : 'Dãy ' + active.lane;
+    hud.textContent = `Đang xếp: ${nm} · lớp ${active.lay} · kiện ${active.lanePos}/${active.laneTot}`;
+    hud.style.display = 'block';
+  } else hud.style.display = 'none';
+
+  // Door plate slides in
+  if (doorG.visible && doorG.position.x > 0){ doorG.position.x += (0 - doorG.position.x) * 0.08; }
+  // Straps draw in, then tension rises
+  straps.forEach(st => { if (strapG.visible) st.m.scale.z += (st.len - st.m.scale.z) * 0.05; });
+  if (tensionTarget){
+    tensionVal += (tensionTarget - tensionVal) * 0.03;
+    gauge.textContent = `Lực kế: ${Math.round(tensionVal)} daN (mục tiêu 450–550)`;
+  }
+  placeCam();
+  renderer.render(scene, camera);
+  placeLabels();
+  requestAnimationFrame(tick);
+}
+
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+function show(i){
+  idx = (i + STEPS.length) % STEPS.length;
+  const st = STEPS[idx];
+  $('no').textContent = `Bước ${st.n} · ${idx+1} / ${STEPS.length}`;
+  $('t').textContent = st.t;
+  $('d').textContent = st.d;
+  $('w').textContent = st.w;
+  $('c2').textContent = st.c;
+  $('prev').disabled = idx === 0;
+  $('next').disabled = idx === STEPS.length - 1;
+  document.querySelectorAll('#steps button').forEach((b, k) => b.setAttribute('aria-current', k === idx ? 'step' : 'false'));
+  apply(idx);
+}
+const nav = $('steps');
+STEPS.forEach((st, k) => {
+  const b = document.createElement('button');
+  b.textContent = st.n;
+  b.setAttribute('aria-label', `Bước ${st.n}: ${st.t}`);
+  b.onclick = () => show(k);
+  nav.appendChild(b);
+});
+$('prev').onclick = () => show(idx - 1);
+$('next').onclick = () => show(idx + 1);
+$('replay').onclick = () => replay();
+document.querySelectorAll('.sp').forEach(b => b.onclick = () => {
+  timeScale = Number(b.dataset.s);
+  document.querySelectorAll('.sp').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+});
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(idx + 1);
+  if (e.key === 'ArrowLeft') show(idx - 1);
+});
+
+let drag = false, lx = 0, ly = 0;
+canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!drag || view !== '3d') return;
+  theta -= (e.clientX - lx) * 0.008;
+  phi = Math.min(1.45, Math.max(0.25, phi - (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+});
+canvas.addEventListener('pointerup', () => { drag = false; });
+canvas.addEventListener('wheel', e => { if (view !== '3d') return; e.preventDefault(); dist = Math.min(60, Math.max(12, dist + e.deltaY * 0.02)); }, {passive:false});
+function resize(){
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+show(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
